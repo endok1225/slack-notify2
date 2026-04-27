@@ -22,7 +22,7 @@ app.post('/notify', async (req, res) => {
             type: "section",
             text: {
               type: "mrkdwn",
-              text: "*未承認：10件*"
+              text: "<@U0ARHBXKV4Z>\n*未承認：10件*"
             }
           },
           {
