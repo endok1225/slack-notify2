@@ -41,4 +41,7 @@ app.post('/notify', async (req, res) => {
     console.error(e);
     res.status(500).json({ error: 'failed' });
   }
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running on ${port}`);
 });
