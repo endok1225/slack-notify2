@@ -11,14 +11,28 @@ app.get('/', (req, res) => {
 });
 
 app.post('/notify', async (req, res) => {
-  const { message } = req.body;
-
   try {
     await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        text: message || 'デフォルト通知'
+        text: "発注管理通知",
+        blocks: [
+          {
+            type: "section",
+            text: {
+              type: "mrkdwn",
+              text: "*未承認：10件*"
+            }
+          },
+          {
+            type: "section",
+            text: {
+              type: "mrkdwn",
+              text: "<https://www.yahoo.co.jp|発注管理で確認する>"
+            }
+          }
+        ]
       })
     });
 
@@ -27,9 +41,4 @@ app.post('/notify', async (req, res) => {
     console.error(e);
     res.status(500).json({ error: 'failed' });
   }
-});
-
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Server running on ${port}`);
 });
