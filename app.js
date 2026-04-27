@@ -7,7 +7,7 @@ app.use(express.json());
 const WEBHOOK_URL = process.env.ACCESS_URL;
 
 app.get('/', (req, res) => {
-  res.send('OK'); // Renderのヘルスチェック対策
+  res.send('OK');
 });
 
 app.post('/notify', async (req, res) => {
@@ -41,6 +41,8 @@ app.post('/notify', async (req, res) => {
     console.error(e);
     res.status(500).json({ error: 'failed' });
   }
+}); // ← ★これを追加（重要）
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Server running on ${port}`);
