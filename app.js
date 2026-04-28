@@ -22,15 +22,33 @@ app.post('/notify', async (req, res) => {
             type: "section",
             text: {
               type: "mrkdwn",
-              text: "<@U0ARHBXKV4Z>\n*未承認：10件*"
+              text: "<@U0ARHBXKV4Z>\n*発注ID：XX-20260428-01*\n*発注担当者：山田太郎*\n*発注先：XX社*\n*金額：10,000円*"
             }
           },
           {
-            type: "section",
-            text: {
-              type: "mrkdwn",
-              text: "<https://www.yahoo.co.jp|発注管理で確認する>"
-            }
+            type: "actions",
+            elements: [
+              {
+                type: "button",
+                text: {
+                  type: "plain_text",
+                  text: "承認"
+                },
+                style: "primary",
+                action_id: "approve_button",
+                value: "approve_XX-20260428-01"
+              },
+              {
+                type: "button",
+                text: {
+                  type: "plain_text",
+                  text: "差し戻し"
+                },
+                style: "danger",
+                action_id: "reject_button",
+                value: "reject_XX-20260428-01"
+              }
+            ]
           }
         ]
       })
@@ -41,8 +59,7 @@ app.post('/notify', async (req, res) => {
     console.error(e);
     res.status(500).json({ error: 'failed' });
   }
-}); // ← ★これを追加（重要）
-
+});
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Server running on ${port}`);
